@@ -48,3 +48,6 @@ only the Python 3 standard library and leaves the keyboard bundle unchanged.
 
 Run `python3 tools/generate_layouts.py --check` to check for missing or
 outdated diagrams without writing files.
+
+The diagrams use [Inter SemiBold outlines](tools/fonts/) and render without
+installing a font or connecting to a font service.

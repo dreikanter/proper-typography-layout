@@ -1,6 +1,7 @@
 """Render the ANSI typing layers of the two Proper Typography layouts."""
 
 import argparse
+import json
 from html import escape
 from pathlib import Path
 import re
@@ -21,6 +22,8 @@ ROWS = [
 WIDTHS = {42: 1.5, 49: 7.25}
 UNIT = 85
 SPECIAL = {" ": "Space", "\u00a0": "NBSP", "\uf8ff": "Apple"}
+# Outlines and advances in 2048 units per em. See tools/fonts/README.md.
+GLYPHS = json.loads((ROOT / "tools/fonts/semibold.json").read_text(encoding="utf-8"))
 
 
 def read_layout(language):
@@ -59,8 +62,19 @@ def read_layout(language):
 
 
 def text(x, y, value, style="", size=24, anchor="middle"):
-    return (f'<text x="{x}" y="{y}" class="{style}" font-size="{size}" '
-            f'text-anchor="{anchor}">{escape(value, quote=False)}</text>')
+    """Position the outlines in font units, keeping the original label accessible."""
+    width = sum(GLYPHS[c][0] for c in value)
+    cursor = -width / 2 if anchor == "middle" else 0
+    scale = size / 2048
+    parts = [f'<g aria-label="{escape(value)}" class="{style}" '
+             f'transform="translate({x} {y}) scale({scale} -{scale})">']
+    for c in value:
+        advance, path = GLYPHS[c]
+        if path:
+            parts.append(f'<use xlink:href="#u{ord(c):04x}" x="{cursor}"/>')
+        cursor += advance
+    parts.append("</g>")
+    return "".join(parts)
 
 
 def keycap(x, y, width, style):
@@ -113,7 +127,7 @@ def render(option, english, russian):
         title = "English & Russian"
         legend = [(625, "", "English · left"), (883, "ru", "Russian · right"), (1150, "shift", "Shift · top")]
 
-    out = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="570" viewBox="0 0 1320 570" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="700" fill="#f7f9fb">
+    out = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="570" viewBox="0 0 1320 570" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#f7f9fb">
 <title>{escape(title)}</title>
 <style>
 .key {{fill:#20242a;stroke:#3a4047;stroke-width:2}}
@@ -142,6 +156,14 @@ def render(option, english, russian):
         for units in right:
             out.append(keycap(x, y, units * UNIT, "mod"))
             x += units * UNIT
+    # Include each used character only once per standalone SVG.
+    used = set(re.findall(r'xlink:href="#u([0-9a-f]+)"', "".join(out)))
+    definitions = ["<defs>"]
+    for code in sorted(used):
+        path = GLYPHS[chr(int(code, 16))][1]
+        definitions.append(f'<path id="u{code}" d="{path}"/>')
+    definitions.append("</defs>")
+    out[1:1] = definitions
     out.append("</svg>")
     return "\n".join(out) + "\n"
 
