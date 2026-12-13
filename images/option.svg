@@ -1,0 +1,264 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="570" viewBox="0 0 1320 570" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" fill="#f7f9fb">
+<title>Option · Both layouts</title>
+<style>
+.key {fill:#20242a;stroke:#3a4047;stroke-width:2}
+.mod {fill:#191d22;stroke:#292e35;stroke-width:2}
+.ru {fill:#39efc2}
+.shift {fill:#c1fa55}
+.dead {fill:#ffad65}
+</style>
+<rect width="1320" height="570" fill="#121519"/>
+<text x="34" y="53" class="" font-size="29" font-weight="700" text-anchor="start">Option · Both layouts</text>
+<text x="700" y="52" class="" font-size="22" font-weight="600" text-anchor="middle">Option</text>
+<text x="927" y="52" class="shift" font-size="22" font-weight="600" text-anchor="middle">Shift + Option</text>
+<text x="1170" y="52" class="dead" font-size="22" font-weight="600" text-anchor="middle">Dead key</text>
+<g id="key-50">
+<rect class="key" x="27" y="85" width="75" height="82" rx="10"/>
+<text x="64.5" y="154" class="" font-size="27" font-weight="600" text-anchor="middle">`</text>
+<rect x="46.5" y="90" width="36" height="32" fill="none" stroke="#ffad65" rx="6"/>
+<text x="64.5" y="128" class="dead" font-size="27" font-weight="600" text-anchor="middle">`</text>
+</g>
+<g id="key-18">
+<rect class="key" x="112" y="85" width="75" height="82" rx="10"/>
+<text x="149.5" y="154" class="" font-size="27" font-weight="600" text-anchor="middle">¹</text>
+<text x="149.5" y="119" class="shift" font-size="27" font-weight="600" text-anchor="middle">¡</text>
+</g>
+<g id="key-19">
+<rect class="key" x="197" y="85" width="75" height="82" rx="10"/>
+<text x="234.5" y="154" class="" font-size="27" font-weight="600" text-anchor="middle">²</text>
+<text x="234.5" y="119" class="shift" font-size="24" font-weight="600" text-anchor="middle">¹⁄₂</text>
+</g>
+<g id="key-20">
+<rect class="key" x="282" y="85" width="75" height="82" rx="10"/>
+<text x="319.5" y="154" class="" font-size="27" font-weight="600" text-anchor="middle">³</text>
+<text x="319.5" y="119" class="shift" font-size="24" font-weight="600" text-anchor="middle">¹⁄₃</text>
+</g>
+<g id="key-21">
+<rect class="key" x="367" y="85" width="75" height="82" rx="10"/>
+<text x="404.5" y="154" class="" font-size="27" font-weight="600" text-anchor="middle">$</text>
+<text x="404.5" y="119" class="shift" font-size="24" font-weight="600" text-anchor="middle">¹⁄₄</text>
+</g>
+<g id="key-23">
+<rect class="key" x="452" y="85" width="75" height="82" rx="10"/>
+<text x="489.5" y="154" class="" font-size="27" font-weight="600" text-anchor="middle">‰</text>
+</g>
+<g id="key-22">
+<rect class="key" x="537" y="85" width="75" height="82" rx="10"/>
+<text x="574.5" y="154" class="" font-size="27" font-weight="600" text-anchor="middle">↑</text>
+<rect x="556.5" y="90" width="36" height="32" fill="none" stroke="#ffad65" rx="6"/>
+<text x="574.5" y="128" class="dead" font-size="27" font-weight="600" text-anchor="middle">ˆ</text>
+</g>
+<g id="key-26">
+<rect class="key" x="622" y="85" width="75" height="82" rx="10"/>
+<text x="659.5" y="119" class="shift" font-size="27" font-weight="600" text-anchor="middle">¿</text>
+</g>
+<g id="key-28">
+<rect class="key" x="707" y="85" width="75" height="82" rx="10"/>
+<text x="744.5" y="154" class="" font-size="27" font-weight="600" text-anchor="middle">∞</text>
+</g>
+<g id="key-25">
+<rect class="key" x="792" y="85" width="75" height="82" rx="10"/>
+<text x="829.5" y="154" class="" font-size="27" font-weight="600" text-anchor="middle">←</text>
+<text x="829.5" y="119" class="shift" font-size="27" font-weight="600" text-anchor="middle">‹</text>
+</g>
+<g id="key-29">
+<rect class="key" x="877" y="85" width="75" height="82" rx="10"/>
+<text x="914.5" y="154" class="" font-size="27" font-weight="600" text-anchor="middle">→</text>
+<text x="914.5" y="119" class="shift" font-size="27" font-weight="600" text-anchor="middle">›</text>
+</g>
+<g id="key-27">
+<rect class="key" x="962" y="85" width="75" height="82" rx="10"/>
+<text x="999.5" y="154" class="" font-size="27" font-weight="600" text-anchor="middle">—</text>
+<text x="999.5" y="119" class="shift" font-size="27" font-weight="600" text-anchor="middle">–</text>
+</g>
+<g id="key-24">
+<rect class="key" x="1047" y="85" width="75" height="82" rx="10"/>
+<text x="1084.5" y="154" class="" font-size="27" font-weight="600" text-anchor="middle">≠</text>
+<text x="1084.5" y="119" class="shift" font-size="27" font-weight="600" text-anchor="middle">±</text>
+</g>
+<rect class="mod" x="1132" y="85" width="160" height="82" rx="10"/>
+<rect class="mod" x="27" y="177" width="117.5" height="82" rx="10"/>
+<g id="key-12">
+<rect class="key" x="154.5" y="177" width="75" height="82" rx="10"/>
+<rect x="174.0" y="182" width="36" height="32" fill="none" stroke="#ffad65" rx="6"/>
+<text x="192.0" y="220" class="dead" font-size="27" font-weight="600" text-anchor="middle">˘</text>
+</g>
+<g id="key-13">
+<rect class="key" x="239.5" y="177" width="75" height="82" rx="10"/>
+<text x="277.0" y="246" class="" font-size="27" font-weight="600" text-anchor="middle">✓</text>
+<text x="277.0" y="211" class="shift" font-size="27" font-weight="600" text-anchor="middle">⌃</text>
+</g>
+<g id="key-14">
+<rect class="key" x="324.5" y="177" width="75" height="82" rx="10"/>
+<text x="362.0" y="246" class="" font-size="27" font-weight="600" text-anchor="middle">€</text>
+<text x="362.0" y="211" class="shift" font-size="27" font-weight="600" text-anchor="middle">⌥</text>
+</g>
+<g id="key-15">
+<rect class="key" x="409.5" y="177" width="75" height="82" rx="10"/>
+<text x="447.0" y="246" class="" font-size="27" font-weight="600" text-anchor="middle">®</text>
+<rect x="429.0" y="182" width="36" height="32" fill="none" stroke="#ffad65" rx="6"/>
+<text x="447.0" y="220" class="dead" font-size="27" font-weight="600" text-anchor="middle">˚</text>
+</g>
+<g id="key-17">
+<rect class="key" x="494.5" y="177" width="75" height="82" rx="10"/>
+<text x="532.0" y="246" class="" font-size="27" font-weight="600" text-anchor="middle">™</text>
+<text x="532.0" y="211" class="shift" font-size="27" font-weight="600" text-anchor="middle">#</text>
+</g>
+<g id="key-16">
+<rect class="key" x="579.5" y="177" width="75" height="82" rx="10"/>
+<text x="617.0" y="246" class="" font-size="27" font-weight="600" text-anchor="middle">ѣ</text>
+<text x="617.0" y="211" class="shift" font-size="27" font-weight="600" text-anchor="middle">Ѣ</text>
+</g>
+<g id="key-32">
+<rect class="key" x="664.5" y="177" width="75" height="82" rx="10"/>
+<text x="702.0" y="246" class="" font-size="27" font-weight="600" text-anchor="middle">ѵ</text>
+<text x="702.0" y="211" class="shift" font-size="27" font-weight="600" text-anchor="middle">Ѵ</text>
+</g>
+<g id="key-34">
+<rect class="key" x="749.5" y="177" width="75" height="82" rx="10"/>
+<text x="787.0" y="246" class="" font-size="27" font-weight="600" text-anchor="middle">і</text>
+<text x="787.0" y="211" class="shift" font-size="27" font-weight="600" text-anchor="middle">І</text>
+</g>
+<g id="key-31">
+<rect class="key" x="834.5" y="177" width="75" height="82" rx="10"/>
+<text x="872.0" y="246" class="" font-size="27" font-weight="600" text-anchor="middle">ѳ</text>
+<text x="872.0" y="211" class="shift" font-size="27" font-weight="600" text-anchor="middle">Ѳ</text>
+</g>
+<g id="key-35">
+<rect class="key" x="919.5" y="177" width="75" height="82" rx="10"/>
+<text x="957.0" y="246" class="" font-size="27" font-weight="600" text-anchor="middle">′</text>
+<text x="957.0" y="211" class="shift" font-size="27" font-weight="600" text-anchor="middle">″</text>
+</g>
+<g id="key-33">
+<rect class="key" x="1004.5" y="177" width="75" height="82" rx="10"/>
+<text x="1042.0" y="246" class="" font-size="27" font-weight="600" text-anchor="middle">[</text>
+<text x="1042.0" y="211" class="shift" font-size="27" font-weight="600" text-anchor="middle">{</text>
+</g>
+<g id="key-30">
+<rect class="key" x="1089.5" y="177" width="75" height="82" rx="10"/>
+<text x="1127.0" y="246" class="" font-size="27" font-weight="600" text-anchor="middle">]</text>
+<text x="1127.0" y="211" class="shift" font-size="27" font-weight="600" text-anchor="middle">}</text>
+</g>
+<g id="key-42">
+<rect class="key" x="1174.5" y="177" width="117.5" height="82" rx="10"/>
+</g>
+<rect class="mod" x="27" y="269" width="138.75" height="82" rx="10"/>
+<g id="key-0">
+<rect class="key" x="175.75" y="269" width="75" height="82" rx="10"/>
+<text x="213.25" y="338" class="" font-size="27" font-weight="600" text-anchor="middle">≈</text>
+<text x="213.25" y="303" class="shift" font-size="27" font-weight="600" text-anchor="middle">⌘</text>
+</g>
+<g id="key-1">
+<rect class="key" x="260.75" y="269" width="75" height="82" rx="10"/>
+<text x="298.25" y="338" class="" font-size="27" font-weight="600" text-anchor="middle">§</text>
+<text x="298.25" y="303" class="shift" font-size="27" font-weight="600" text-anchor="middle">⇧</text>
+</g>
+<g id="key-2">
+<rect class="key" x="345.75" y="269" width="75" height="82" rx="10"/>
+<text x="383.25" y="338" class="" font-size="27" font-weight="600" text-anchor="middle">°</text>
+<text x="383.25" y="303" class="shift" font-size="27" font-weight="600" text-anchor="middle">⌀</text>
+</g>
+<g id="key-3">
+<rect class="key" x="430.75" y="269" width="75" height="82" rx="10"/>
+<text x="468.25" y="338" class="" font-size="27" font-weight="600" text-anchor="middle">£</text>
+</g>
+<g id="key-5">
+<rect class="key" x="515.75" y="269" width="75" height="82" rx="10"/>
+<text x="553.25" y="303" class="shift" font-size="18" font-weight="600" text-anchor="middle">Apple</text>
+</g>
+<g id="key-4">
+<rect class="key" x="600.75" y="269" width="75" height="82" rx="10"/>
+<text x="638.25" y="338" class="" font-size="27" font-weight="600" text-anchor="middle">₽</text>
+<rect x="620.25" y="274" width="36" height="32" fill="none" stroke="#ffad65" rx="6"/>
+<text x="638.25" y="312" class="dead" font-size="27" font-weight="600" text-anchor="middle">˝</text>
+</g>
+<g id="key-38">
+<rect class="key" x="685.75" y="269" width="75" height="82" rx="10"/>
+<text x="723.25" y="338" class="" font-size="27" font-weight="600" text-anchor="middle">„</text>
+</g>
+<g id="key-40">
+<rect class="key" x="770.75" y="269" width="75" height="82" rx="10"/>
+<text x="808.25" y="338" class="" font-size="27" font-weight="600" text-anchor="middle">“</text>
+<text x="808.25" y="303" class="shift" font-size="27" font-weight="600" text-anchor="middle">‘</text>
+</g>
+<g id="key-37">
+<rect class="key" x="855.75" y="269" width="75" height="82" rx="10"/>
+<text x="893.25" y="338" class="" font-size="27" font-weight="600" text-anchor="middle">”</text>
+<text x="893.25" y="303" class="shift" font-size="27" font-weight="600" text-anchor="middle">’</text>
+</g>
+<g id="key-41">
+<rect class="key" x="940.75" y="269" width="75" height="82" rx="10"/>
+<text x="978.25" y="338" class="" font-size="27" font-weight="600" text-anchor="middle">‘</text>
+<rect x="960.25" y="274" width="36" height="32" fill="none" stroke="#ffad65" rx="6"/>
+<text x="978.25" y="312" class="dead" font-size="27" font-weight="600" text-anchor="middle">¨</text>
+</g>
+<g id="key-39">
+<rect class="key" x="1025.75" y="269" width="75" height="82" rx="10"/>
+<text x="1063.25" y="338" class="" font-size="27" font-weight="600" text-anchor="middle">’</text>
+</g>
+<rect class="mod" x="1110.75" y="269" width="181.25" height="82" rx="10"/>
+<rect class="mod" x="27" y="361" width="181.25" height="82" rx="10"/>
+<g id="key-6">
+<rect class="key" x="218.25" y="361" width="75" height="82" rx="10"/>
+<rect x="237.75" y="366" width="36" height="32" fill="none" stroke="#ffad65" rx="6"/>
+<text x="255.75" y="387" class="dead" font-size="27" font-weight="600" text-anchor="middle">¸</text>
+</g>
+<g id="key-7">
+<rect class="key" x="303.25" y="361" width="75" height="82" rx="10"/>
+<text x="340.75" y="430" class="" font-size="27" font-weight="600" text-anchor="middle">×</text>
+<text x="340.75" y="395" class="shift" font-size="27" font-weight="600" text-anchor="middle">·</text>
+</g>
+<g id="key-8">
+<rect class="key" x="388.25" y="361" width="75" height="82" rx="10"/>
+<text x="425.75" y="430" class="" font-size="27" font-weight="600" text-anchor="middle">©</text>
+<text x="425.75" y="395" class="shift" font-size="27" font-weight="600" text-anchor="middle">¢</text>
+</g>
+<g id="key-9">
+<rect class="key" x="473.25" y="361" width="75" height="82" rx="10"/>
+<text x="510.75" y="430" class="" font-size="27" font-weight="600" text-anchor="middle">↓</text>
+<rect x="492.75" y="366" width="36" height="32" fill="none" stroke="#ffad65" rx="6"/>
+<text x="510.75" y="404" class="dead" font-size="27" font-weight="600" text-anchor="middle">ˇ</text>
+</g>
+<g id="key-11">
+<rect class="key" x="558.25" y="361" width="75" height="82" rx="10"/>
+<text x="595.75" y="430" class="" font-size="27" font-weight="600" text-anchor="middle">ß</text>
+<text x="595.75" y="395" class="shift" font-size="27" font-weight="600" text-anchor="middle">ẞ</text>
+</g>
+<g id="key-45">
+<rect class="key" x="643.25" y="361" width="75" height="82" rx="10"/>
+<rect x="662.75" y="366" width="36" height="32" fill="none" stroke="#ffad65" rx="6"/>
+<text x="680.75" y="404" class="dead" font-size="27" font-weight="600" text-anchor="middle">˜</text>
+</g>
+<g id="key-46">
+<rect class="key" x="728.25" y="361" width="75" height="82" rx="10"/>
+<text x="765.75" y="430" class="" font-size="27" font-weight="600" text-anchor="middle">−</text>
+<text x="765.75" y="395" class="shift" font-size="27" font-weight="600" text-anchor="middle">•</text>
+</g>
+<g id="key-43">
+<rect class="key" x="813.25" y="361" width="75" height="82" rx="10"/>
+<text x="850.75" y="430" class="" font-size="27" font-weight="600" text-anchor="middle">«</text>
+<text x="850.75" y="395" class="shift" font-size="27" font-weight="600" text-anchor="middle">„</text>
+</g>
+<g id="key-47">
+<rect class="key" x="898.25" y="361" width="75" height="82" rx="10"/>
+<text x="935.75" y="430" class="" font-size="27" font-weight="600" text-anchor="middle">»</text>
+<text x="935.75" y="395" class="shift" font-size="27" font-weight="600" text-anchor="middle">“</text>
+</g>
+<g id="key-44">
+<rect class="key" x="983.25" y="361" width="75" height="82" rx="10"/>
+<text x="1020.75" y="430" class="" font-size="27" font-weight="600" text-anchor="middle">…</text>
+<rect x="1002.75" y="366" width="36" height="32" fill="none" stroke="#ffad65" rx="6"/>
+<text x="1020.75" y="404" class="dead" font-size="27" font-weight="600" text-anchor="middle">´</text>
+</g>
+<rect class="mod" x="1068.25" y="361" width="223.75" height="82" rx="10"/>
+<rect class="mod" x="27" y="453" width="96.25" height="82" rx="10"/>
+<rect class="mod" x="133.25" y="453" width="96.25" height="82" rx="10"/>
+<rect class="mod" x="239.5" y="453" width="96.25" height="82" rx="10"/>
+<g id="key-49">
+<rect class="key" x="345.75" y="453" width="606.25" height="82" rx="10"/>
+<text x="648.875" y="502" class="" font-size="18" font-weight="600" text-anchor="middle">NBSP</text>
+</g>
+<rect class="mod" x="962.0" y="453" width="96.25" height="82" rx="10"/>
+<rect class="mod" x="1068.25" y="453" width="96.25" height="82" rx="10"/>
+<rect class="mod" x="1174.5" y="453" width="117.5" height="82" rx="10"/>
+</svg>

@@ -1,5 +1,21 @@
 # Proper English and Russian Typography Layout for macOS
 
+## Keyboard layouts
+
+On an ANSI keyboard, read English on the left and Russian on the right.
+Hold **Shift** for the upper row on each key. Centered characters are shared.
+
+![English and Russian keys with and without Shift](images/base.svg)
+
+Both layouts use the same **Option** symbols. Hold **Shift + Option** for
+the upper row. Orange accents are dead keys. Press one, then type a letter
+to combine them.
+
+![Option and Shift + Option symbols for both layouts](images/option.svg)
+
+**NBSP** is a nonbreaking space. **Apple** represents the Apple logo (U+F8FF).
+A blank position produces no character.
+
 ## Installation
 
 1. Switch to a built-in layout (such as ABC).
