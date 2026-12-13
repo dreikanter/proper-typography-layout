@@ -24,12 +24,16 @@ def build(font_path, name, weight, chars):
     glyphs = font.getGlyphSet()
     subset = {}
     for char in sorted(set(chars)):
-        if ord(char) not in cmap:
+        glyph_name = cmap.get(ord(char))
+        if glyph_name and char in "‘’“”„":
+            # Use Inter's round quotes so they stand apart from primes.
+            glyph_name += ".ss03"
+        if glyph_name not in glyphs:
             raise ValueError(
                 f"{font_path} has no glyph for {char!r} (U+{ord(char):04X}). "
                 "Check the font source or supply a custom outline before rebuilding."
             )
-        glyph = glyphs[cmap[ord(char)]]
+        glyph = glyphs[glyph_name]
         pen = SVGPathPen(glyphs, ntos=lambda n: str(round(n)))
         glyph.draw(pen)
         subset[char] = [round(glyph.width), pen.getCommands()]
