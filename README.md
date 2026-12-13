@@ -51,3 +51,7 @@ curl -fsSL https://raw.githubusercontent.com/dreikanter/proper-typography-layout
 2. Go to System Settings → Keyboard → Text Input → Edit and click **+**.
 3. Add **English – Proper Typography**, **Russian – Proper Typography**, or both.
 4. Select a new layout from the input menu and test the grave/tilde key.
+
+## Menu bar preview
+
+<img src="images/menu-bar.png" width="444" alt="Menu bar with En for English on the left and Ру for Russian on the right, in light and dark mode">
