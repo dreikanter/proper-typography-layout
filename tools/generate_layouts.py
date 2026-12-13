@@ -109,7 +109,7 @@ def legends(code, x, y, option, english, russian):
                 style = "dead"
                 top = y + (10 if shift else 45)
                 yield (f'<rect x="{cx-18}" y="{top}" width="36" height="32" '
-                       'fill="none" stroke="#ffad65" rx="6"/>')
+                       'class="dead-frame" fill="none" rx="6"/>')
                 # Cedilla sits below the baseline. Other accents sit above it.
                 baseline += -8 if label == "¸" else 9
             size = 27
@@ -122,6 +122,29 @@ def legends(code, x, y, option, english, russian):
             yield text(cx, baseline, label, style, size, weight=500)
 
 
+# Preserve the dark palette for renderers without media query support.
+STYLES = """svg { fill: #f7f9fb; }
+.background { fill: #121519; }
+.key, .mod { stroke-width: 2; }
+.key { fill: #20242a; stroke: #3a4047; }
+.mod { fill: #191d22; stroke: #292e35; }
+.ru { fill: #39efc2; }
+.shift { fill: #c1fa55; }
+.dead { fill: #ffad65; }
+.dead-frame { stroke: #ffad65; }
+
+@media (prefers-color-scheme: light) {
+  svg { fill: #182029; }
+  .background { fill: #f4f6f8; }
+  .key { fill: #ffffff; stroke: #bec8d2; }
+  .mod { fill: #e9edf1; stroke: #d7dee5; }
+  .ru { fill: #007066; }
+  .shift { fill: #467008; }
+  .dead { fill: #a74406; }
+  .dead-frame { stroke: #c65b19; }
+}"""
+
+
 def render(option, english, russian):
     if option:
         title = "Option · Both layouts"
@@ -130,16 +153,12 @@ def render(option, english, russian):
         title = "English & Russian"
         legend = [(625, "", "English · left"), (883, "ru", "Russian · right"), (1150, "shift", "Shift · top")]
 
-    out = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="570" viewBox="0 0 1320 570" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#f7f9fb">
+    out = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="570" viewBox="0 0 1320 570" xmlns:xlink="http://www.w3.org/1999/xlink">
 <title>{escape(title)}</title>
 <style>
-.key {{fill:#20242a;stroke:#3a4047;stroke-width:2}}
-.mod {{fill:#191d22;stroke:#292e35;stroke-width:2}}
-.ru {{fill:#39efc2}}
-.shift {{fill:#c1fa55}}
-.dead {{fill:#ffad65}}
+{STYLES}
 </style>
-<rect width="1320" height="570" fill="#121519"/>''']
+<rect width="1320" height="570" class="background"/>''']
     out.append(text(34, 53, title, "", 29, "start"))
     for x, style, label in legend:
         out.append(text(x, 52, label, style, 22))

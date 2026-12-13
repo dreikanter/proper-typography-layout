@@ -1,13 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="570" viewBox="0 0 1320 570" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#f7f9fb">
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="570" viewBox="0 0 1320 570" xmlns:xlink="http://www.w3.org/1999/xlink">
 <title>Option · Both layouts</title>
 <style>
-.key {fill:#20242a;stroke:#3a4047;stroke-width:2}
-.mod {fill:#191d22;stroke:#292e35;stroke-width:2}
-.ru {fill:#39efc2}
-.shift {fill:#c1fa55}
-.dead {fill:#ffad65}
+svg { fill: #f7f9fb; }
+.background { fill: #121519; }
+.key, .mod { stroke-width: 2; }
+.key { fill: #20242a; stroke: #3a4047; }
+.mod { fill: #191d22; stroke: #292e35; }
+.ru { fill: #39efc2; }
+.shift { fill: #c1fa55; }
+.dead { fill: #ffad65; }
+.dead-frame { stroke: #ffad65; }
+
+@media (prefers-color-scheme: light) {
+  svg { fill: #182029; }
+  .background { fill: #f4f6f8; }
+  .key { fill: #ffffff; stroke: #bec8d2; }
+  .mod { fill: #e9edf1; stroke: #d7dee5; }
+  .ru { fill: #007066; }
+  .shift { fill: #467008; }
+  .dead { fill: #a74406; }
+  .dead-frame { stroke: #c65b19; }
+}
 </style>
-<rect width="1320" height="570" fill="#121519"/>
+<rect width="1320" height="570" class="background"/>
 <defs>
 <path id="w500-u0023" d="M704 0 950 1490H1126L882 0ZM30 398 60 574H1190L1161 398ZM182 0 426 1490H602L358 0ZM117 915 147 1092H1276L1248 915Z"/>
 <path id="w500-u0024" d="M605 -212V1702H725V-212ZM665 -25Q498 -25 375 28Q252 81 182 180Q113 278 106 414H335Q342 333 388 280Q433 227 506 201Q579 175 664 175Q759 175 832 205Q906 234 949 289Q992 343 992 415Q992 480 955 521Q917 563 854 590Q790 618 709 639L535 687Q352 736 249 832Q147 928 147 1081Q147 1210 216 1307Q286 1403 406 1457Q525 1510 675 1510Q828 1510 944 1456Q1061 1403 1127 1310Q1194 1217 1197 1098H975Q964 1200 880 1256Q797 1312 670 1312Q580 1312 514 1284Q447 1256 411 1206Q374 1157 374 1094Q374 1023 418 980Q461 936 524 911Q586 885 643 870L788 832Q859 814 934 784Q1010 753 1074 704Q1138 656 1178 584Q1217 513 1217 412Q1217 286 1152 187Q1087 88 964 32Q840 -25 665 -25Z"/>
@@ -123,7 +138,7 @@
 <g id="key-50">
 <rect class="key" x="27" y="85" width="75" height="82" rx="10"/>
 <g aria-label="`" class="" transform="translate(64.5 154) scale(0.01318359375 -0.01318359375)"><use xlink:href="#w500-u0060" x="-345.0"/></g>
-<rect x="46.5" y="90" width="36" height="32" fill="none" stroke="#ffad65" rx="6"/>
+<rect x="46.5" y="90" width="36" height="32" class="dead-frame" fill="none" rx="6"/>
 <g aria-label="`" class="dead" transform="translate(64.5 128) scale(0.01318359375 -0.01318359375)"><use xlink:href="#w500-u0060" x="-345.0"/></g>
 </g>
 <g id="key-18">
@@ -153,7 +168,7 @@
 <g id="key-22">
 <rect class="key" x="537" y="85" width="75" height="82" rx="10"/>
 <g aria-label="↑" class="" transform="translate(574.5 154) scale(0.01318359375 -0.01318359375)"><use xlink:href="#w500-u2191" x="-878.5"/></g>
-<rect x="556.5" y="90" width="36" height="32" fill="none" stroke="#ffad65" rx="6"/>
+<rect x="556.5" y="90" width="36" height="32" class="dead-frame" fill="none" rx="6"/>
 <g aria-label="ˆ" class="dead" transform="translate(574.5 128) scale(0.01318359375 -0.01318359375)"><use xlink:href="#w500-u02c6" x="-439.0"/></g>
 </g>
 <g id="key-26">
@@ -188,7 +203,7 @@
 <rect class="mod" x="27" y="177" width="117.5" height="82" rx="10"/>
 <g id="key-12">
 <rect class="key" x="154.5" y="177" width="75" height="82" rx="10"/>
-<rect x="174.0" y="182" width="36" height="32" fill="none" stroke="#ffad65" rx="6"/>
+<rect x="174.0" y="182" width="36" height="32" class="dead-frame" fill="none" rx="6"/>
 <g aria-label="˘" class="dead" transform="translate(192.0 220) scale(0.01318359375 -0.01318359375)"><use xlink:href="#w500-u02d8" x="-405.5"/></g>
 </g>
 <g id="key-13">
@@ -204,7 +219,7 @@
 <g id="key-15">
 <rect class="key" x="409.5" y="177" width="75" height="82" rx="10"/>
 <g aria-label="®" class="" transform="translate(447.0 246) scale(0.01318359375 -0.01318359375)"><use xlink:href="#w500-u00ae" x="-680.5"/></g>
-<rect x="429.0" y="182" width="36" height="32" fill="none" stroke="#ffad65" rx="6"/>
+<rect x="429.0" y="182" width="36" height="32" class="dead-frame" fill="none" rx="6"/>
 <g aria-label="˚" class="dead" transform="translate(447.0 220) scale(0.01318359375 -0.01318359375)"><use xlink:href="#w500-u02da" x="-328.0"/></g>
 </g>
 <g id="key-17">
@@ -277,7 +292,7 @@
 <g id="key-4">
 <rect class="key" x="600.75" y="269" width="75" height="82" rx="10"/>
 <g aria-label="₽" class="" transform="translate(638.25 338) scale(0.01318359375 -0.01318359375)"><use xlink:href="#w500-u20bd" x="-732.0"/></g>
-<rect x="620.25" y="274" width="36" height="32" fill="none" stroke="#ffad65" rx="6"/>
+<rect x="620.25" y="274" width="36" height="32" class="dead-frame" fill="none" rx="6"/>
 <g aria-label="˝" class="dead" transform="translate(638.25 312) scale(0.01318359375 -0.01318359375)"><use xlink:href="#w500-u02dd" x="-527.5"/></g>
 </g>
 <g id="key-38">
@@ -297,7 +312,7 @@
 <g id="key-41">
 <rect class="key" x="940.75" y="269" width="75" height="82" rx="10"/>
 <g aria-label="‘" class="" transform="translate(978.25 338) scale(0.01318359375 -0.01318359375)"><use xlink:href="#w500-u2018" x="-284.0"/></g>
-<rect x="960.25" y="274" width="36" height="32" fill="none" stroke="#ffad65" rx="6"/>
+<rect x="960.25" y="274" width="36" height="32" class="dead-frame" fill="none" rx="6"/>
 <g aria-label="¨" class="dead" transform="translate(978.25 312) scale(0.01318359375 -0.01318359375)"><use xlink:href="#w500-u00a8" x="-616.0"/></g>
 </g>
 <g id="key-39">
@@ -308,7 +323,7 @@
 <rect class="mod" x="27" y="361" width="181.25" height="82" rx="10"/>
 <g id="key-6">
 <rect class="key" x="218.25" y="361" width="75" height="82" rx="10"/>
-<rect x="237.75" y="366" width="36" height="32" fill="none" stroke="#ffad65" rx="6"/>
+<rect x="237.75" y="366" width="36" height="32" class="dead-frame" fill="none" rx="6"/>
 <g aria-label="¸" class="dead" transform="translate(255.75 387) scale(0.01318359375 -0.01318359375)"><use xlink:href="#w500-u00b8" x="-307.5"/></g>
 </g>
 <g id="key-7">
@@ -324,7 +339,7 @@
 <g id="key-9">
 <rect class="key" x="473.25" y="361" width="75" height="82" rx="10"/>
 <g aria-label="↓" class="" transform="translate(510.75 430) scale(0.01318359375 -0.01318359375)"><use xlink:href="#w500-u2193" x="-878.5"/></g>
-<rect x="492.75" y="366" width="36" height="32" fill="none" stroke="#ffad65" rx="6"/>
+<rect x="492.75" y="366" width="36" height="32" class="dead-frame" fill="none" rx="6"/>
 <g aria-label="ˇ" class="dead" transform="translate(510.75 404) scale(0.01318359375 -0.01318359375)"><use xlink:href="#w500-u02c7" x="-439.0"/></g>
 </g>
 <g id="key-11">
@@ -334,7 +349,7 @@
 </g>
 <g id="key-45">
 <rect class="key" x="643.25" y="361" width="75" height="82" rx="10"/>
-<rect x="662.75" y="366" width="36" height="32" fill="none" stroke="#ffad65" rx="6"/>
+<rect x="662.75" y="366" width="36" height="32" class="dead-frame" fill="none" rx="6"/>
 <g aria-label="˜" class="dead" transform="translate(680.75 404) scale(0.01318359375 -0.01318359375)"><use xlink:href="#w500-u02dc" x="-516.0"/></g>
 </g>
 <g id="key-46">
@@ -355,7 +370,7 @@
 <g id="key-44">
 <rect class="key" x="983.25" y="361" width="75" height="82" rx="10"/>
 <g aria-label="…" class="" transform="translate(1020.75 430) scale(0.01318359375 -0.01318359375)"><use xlink:href="#w500-u2026" x="-932.0"/></g>
-<rect x="1002.75" y="366" width="36" height="32" fill="none" stroke="#ffad65" rx="6"/>
+<rect x="1002.75" y="366" width="36" height="32" class="dead-frame" fill="none" rx="6"/>
 <g aria-label="´" class="dead" transform="translate(1020.75 404) scale(0.01318359375 -0.01318359375)"><use xlink:href="#w500-u00b4" x="-345.0"/></g>
 </g>
 <rect class="mod" x="1068.25" y="361" width="223.75" height="82" rx="10"/>

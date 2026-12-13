@@ -1,13 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="570" viewBox="0 0 1320 570" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#f7f9fb">
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="570" viewBox="0 0 1320 570" xmlns:xlink="http://www.w3.org/1999/xlink">
 <title>English &amp; Russian</title>
 <style>
-.key {fill:#20242a;stroke:#3a4047;stroke-width:2}
-.mod {fill:#191d22;stroke:#292e35;stroke-width:2}
-.ru {fill:#39efc2}
-.shift {fill:#c1fa55}
-.dead {fill:#ffad65}
+svg { fill: #f7f9fb; }
+.background { fill: #121519; }
+.key, .mod { stroke-width: 2; }
+.key { fill: #20242a; stroke: #3a4047; }
+.mod { fill: #191d22; stroke: #292e35; }
+.ru { fill: #39efc2; }
+.shift { fill: #c1fa55; }
+.dead { fill: #ffad65; }
+.dead-frame { stroke: #ffad65; }
+
+@media (prefers-color-scheme: light) {
+  svg { fill: #182029; }
+  .background { fill: #f4f6f8; }
+  .key { fill: #ffffff; stroke: #bec8d2; }
+  .mod { fill: #e9edf1; stroke: #d7dee5; }
+  .ru { fill: #007066; }
+  .shift { fill: #467008; }
+  .dead { fill: #a74406; }
+  .dead-frame { stroke: #c65b19; }
+}
 </style>
-<rect width="1320" height="570" fill="#121519"/>
+<rect width="1320" height="570" class="background"/>
 <defs>
 <path id="w500-u0021" d="M205 477 189 1490H433L417 477ZM312 -15Q249 -15 206 27Q163 69 163 131Q163 193 206 235Q249 277 312 277Q376 277 418 235Q460 193 460 131Q460 69 418 27Q376 -15 312 -15Z"/>
 <path id="w500-u0022" d="M232 905 207 1490H433L408 905ZM604 905 579 1490H805L780 905Z"/>
