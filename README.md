@@ -27,7 +27,7 @@ or `/Library/Keyboard Layouts/`, skip straight to [enabling the layouts](#enable
 
 ### Manual installation in Finder
 
-1. [Download the ZIP](https://github.com/dreikanter/proper-typography-layout/archive/a56bc2e19ce79ac35bcf2f4fe47fdf5efa60b34c.zip)
+1. [Download the ZIP](https://github.com/dreikanter/proper-typography-layout/archive/refs/heads/main.zip)
    and open it. If you already have a clone of the repository, use that folder instead.
 2. Copy `ProperTypographyLayout.bundle` from the folder.
 3. In Finder, press **Shift–Command–G**, enter `~/Library/Keyboard Layouts/`,
@@ -36,41 +36,11 @@ or `/Library/Keyboard Layouts/`, skip straight to [enabling the layouts](#enable
 
 ### Automated installation in Terminal
 
-Paste the whole block into Terminal. It downloads a fixed revision and checks
-the archive’s SHA-256 checksum before extracting the bundle. Only the commands
-shown here run.
+You can [inspect the installer](install.sh) before running it. This command
+runs the latest version from `main` and leaves existing layouts untouched.
 
 ```sh
-(
-  set -eu
-  revision=a56bc2e19ce79ac35bcf2f4fe47fdf5efa60b34c
-  bundle=ProperTypographyLayout.bundle
-  layouts="$HOME/Library/Keyboard Layouts"
-
-  for dir in "$layouts" "/Library/Keyboard Layouts"; do
-    if [ -e "$dir/$bundle" ] || [ -L "$dir/$bundle" ]; then
-      echo "Already present at $dir/$bundle. Nothing changed."
-      exit 0
-    fi
-  done
-
-  mkdir -p "$layouts"
-  tmp=$(mktemp -d "$layouts/.proper.XXXXXXXX")
-  trap 'rm -rf "$tmp"' EXIT
-  cd "$tmp"
-
-  curl -q -fsSL --proto '=https' --retry 2 -o layout.tar.gz \
-    "https://github.com/dreikanter/proper-typography-layout/archive/$revision.tar.gz"
-  gunzip layout.tar.gz
-  echo 'b90ad0d2c4363bbe2beadbd2565770332b99d49f5ceef7826309af6d6403a755  layout.tar' | shasum -a 256 -c -
-  tar -xf layout.tar --strip-components 1 "proper-typography-layout-$revision/$bundle"
-  mv -n "$bundle" "$layouts/"
-  if [ -d "$bundle" ]; then
-    echo "Kept the existing copy at $layouts/$bundle."
-  else
-    echo "Installed $layouts/$bundle."
-  fi
-)
+curl -fsSL https://raw.githubusercontent.com/dreikanter/proper-typography-layout/main/install.sh | sh
 ```
 
 ### Enable the layouts
