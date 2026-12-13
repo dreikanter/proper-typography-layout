@@ -24,17 +24,20 @@ Both layouts come in one bundle. Install it for your account using **Terminal**
 or **Finder**, then enable the layouts you want.
 Neither method requires Git or administrator privileges.
 
-If you already have `ProperTypographyLayout.bundle` in `~/Library/Keyboard Layouts/`
-or `/Library/Keyboard Layouts/`, skip straight to [enabling the layouts](#enable-the-layouts).
+If `ProperTypographyLayout.bundle` is installed system-wide in `/Library/Keyboard Layouts/`,
+skip straight to [enabling the layouts](#enable-the-layouts).
 
 ### Automated installation in Terminal
 
-You can [inspect the installer](install.sh) before running it. This command
-runs the latest version from `main` and leaves existing layouts untouched.
+You can [inspect the installer](install.sh) before running it.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/dreikanter/proper-typography-layout/main/install.sh | sh
 ```
+
+Run the same command again to update both layouts to the latest version from `main`.
+It replaces only `ProperTypographyLayout.bundle` in `~/Library/Keyboard Layouts/`.
+Log out and back in to use the updated layouts.
 
 ### Manual installation in Finder
 
