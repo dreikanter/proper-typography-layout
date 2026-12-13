@@ -1,13 +1,27 @@
 #!/bin/sh
 set -eu
 
-check_bundle() {
+english="Contents/Resources/English – Proper Typography.keylayout"
+russian="Contents/Resources/Russian – Proper Typography.keylayout"
+
+check_download() {
   if [ -L "$1" ] || [ ! -s "$1/Contents/Info.plist" ] ||
-     [ ! -s "$1/Contents/Resources/English – Proper Typography.keylayout" ] ||
-     [ ! -s "$1/Contents/Resources/Russian – Proper Typography.keylayout" ]; then
+     [ ! -s "$1/$english" ] || [ ! -s "$1/$russian" ]; then
     echo "Expected a complete Proper Typography bundle at $1." >&2
     return 1
   fi
+}
+
+# A damaged installation may have only one layout or its original metadata.
+is_installed_bundle() {
+  if [ -L "$1" ] || [ ! -d "$1" ]; then
+    return 1
+  fi
+  if [ -f "$1/$english" ] || [ -f "$1/$russian" ]; then
+    return 0
+  fi
+  [ -f "$1/Contents/Info.plist" ] &&
+    grep -Fq '<string>Proper Typography Layout</string>' "$1/Contents/Info.plist"
 }
 
 cleanup() {
@@ -28,8 +42,8 @@ main() {
   target="$layouts/$bundle"
   system="/Library/Keyboard Layouts/$bundle"
 
-  if [ -e "$system" ] || [ -L "$system" ]; then
-    echo "Already present at $system. Nothing changed."
+  if [ ! -e "$target" ] && { [ -e "$system" ] || [ -L "$system" ]; }; then
+    echo "System-wide installation at $system. This installer only updates per-user copies."
     return
   fi
 
@@ -42,11 +56,14 @@ main() {
     https://github.com/dreikanter/proper-typography-layout/archive/refs/heads/main.tar.gz
   tar -xzf "$tmp/layout.tar.gz" -C "$tmp" --strip-components 1 \
     "proper-typography-layout-main/$bundle"
-  check_bundle "$tmp/$bundle"
+  check_download "$tmp/$bundle"
 
   action=Installed
   if [ -e "$target" ] || [ -L "$target" ]; then
-    check_bundle "$target"
+    if ! is_installed_bundle "$target"; then
+      echo "Cannot identify $target as a Proper Typography bundle. Nothing changed." >&2
+      return 1
+    fi
     mv "$target" "$tmp/previous"
     action=Updated
   fi
@@ -57,6 +74,7 @@ main() {
     return 1
   fi
   echo "$action $target."
+  echo "Log out and back in to use the new layouts."
 }
 
 main
