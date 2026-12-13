@@ -58,9 +58,9 @@ def read_layout(language):
     return layers
 
 
-def text(x, y, value, style="", size=24, anchor="middle", weight=600):
+def text(x, y, value, style="", size=24, anchor="middle"):
     return (f'<text x="{x}" y="{y}" class="{style}" font-size="{size}" '
-            f'font-weight="{weight}" text-anchor="{anchor}">{escape(value, quote=False)}</text>')
+            f'text-anchor="{anchor}">{escape(value, quote=False)}</text>')
 
 
 def keycap(x, y, width, style):
@@ -98,7 +98,7 @@ def legends(code, x, y, option, english, russian):
             size = 27
             if len(label) > 3:
                 size = 18
-            elif label in "№ЩШЮ":
+            elif label == "№":
                 size = 23
             elif len(label) > 1:
                 size = 24
@@ -113,7 +113,7 @@ def render(option, english, russian):
         title = "English & Russian"
         legend = [(625, "", "English · left"), (883, "ru", "Russian · right"), (1150, "shift", "Shift · top")]
 
-    out = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="570" viewBox="0 0 1320 570" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" fill="#f7f9fb">
+    out = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="570" viewBox="0 0 1320 570" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" font-weight="700" fill="#f7f9fb">
 <title>{escape(title)}</title>
 <style>
 .key {{fill:#20242a;stroke:#3a4047;stroke-width:2}}
@@ -123,7 +123,7 @@ def render(option, english, russian):
 .dead {{fill:#ffad65}}
 </style>
 <rect width="1320" height="570" fill="#121519"/>''']
-    out.append(text(34, 53, title, "", 29, "start", 700))
+    out.append(text(34, 53, title, "", 29, "start"))
     for x, style, label in legend:
         out.append(text(x, 52, label, style, 22))
 
