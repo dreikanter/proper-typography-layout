@@ -134,14 +134,14 @@ STYLES = """svg { fill: #f7f9fb; }
 .dead-frame { stroke: #ffad65; }
 
 @media (prefers-color-scheme: light) {
-  svg { fill: #182029; }
-  .background { fill: #f4f6f8; }
-  .key { fill: #ffffff; stroke: #bec8d2; }
+  svg { fill: #182039; }
+  .background { fill: #f5f8ff; }
+  .key { fill: #ffffff; stroke: #c2cde1; }
   .mod { fill: #e9edf1; stroke: #d7dee5; }
-  .ru { fill: #007066; }
-  .shift { fill: #467008; }
-  .dead { fill: #a74406; }
-  .dead-frame { stroke: #c65b19; }
+  .ru { fill: #0964e8; }
+  .shift { fill: #d41470; }
+  .dead { fill: #b84b00; }
+  .dead-frame { stroke: #b84b00; }
 }"""
 
 
