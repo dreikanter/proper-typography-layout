@@ -1,4 +1,6 @@
-# Proper English and Russian Typography Layout for macOS
+# Proper Typography Keyboard Layouts for macOS
+
+English and Russian keyboard layouts with convenient access to typographic symbols.
 
 ## Keyboard layouts
 
@@ -18,36 +20,34 @@ A blank position produces no character.
 
 ## Installation
 
-1. Switch to a built-in layout (such as ABC).
-2. Remove unwanted layouts in System Settings → Keyboard → Text Input → Edit.
-3. Manually delete their bundles from `/Library/Keyboard Layouts/` and
-   `~/Library/Keyboard Layouts/`, if present:
+Both layouts come in one bundle. Install it for your account using **Terminal**
+or **Finder**, then enable the layouts you want.
+Neither method requires Git or administrator privileges.
 
-   ```sh
-   sudo rm -r '/Library/Keyboard Layouts/[Unwanted Layout].bundle'
-   rm -r "$HOME/Library/Keyboard Layouts/[Unwanted Layout].bundle"
-   ```
+If you already have `ProperTypographyLayout.bundle` in `~/Library/Keyboard Layouts/`
+or `/Library/Keyboard Layouts/`, skip straight to [enabling the layouts](#enable-the-layouts).
 
-4. Clone the repository and install the bundle:
+### Automated installation in Terminal
 
-   ```sh
-   git clone https://github.com/dreikanter/proper-typography-layout.git
-   cd proper-typography-layout
-   sudo cp -R ./ProperTypographyLayout.bundle '/Library/Keyboard Layouts/'
-   ```
+You can [inspect the installer](install.sh) before running it. This command
+runs the latest version from `main` and leaves existing layouts untouched.
 
-5. Log out and log back in.
-6. Go to System Settings → Keyboard → Text Input → Edit, click + and add **English – Proper Typography** and/or **Russian – Proper Typography**.
-7. Select the new layout and test the grave/tilde key.
+```sh
+curl -fsSL https://raw.githubusercontent.com/dreikanter/proper-typography-layout/main/install.sh | sh
+```
 
-## Regenerating the diagrams
+### Manual installation in Finder
 
-After editing either `.keylayout` file, run `python3 tools/generate_layouts.py`
-from the repository root to update both SVGs in `images/`. The script uses
-only the Python 3 standard library and leaves the keyboard bundle unchanged.
+1. [Download the ZIP](https://github.com/dreikanter/proper-typography-layout/archive/refs/heads/main.zip)
+   and open it. If you already have a clone of the repository, use that folder instead.
+2. Copy `ProperTypographyLayout.bundle` from the folder.
+3. In Finder, press **Shift–Command–G**, enter `~/Library/Keyboard Layouts/`,
+   and press Return. If the folder is missing, create `Keyboard Layouts` inside `~/Library/`.
+4. Paste the bundle. If Finder asks to replace an existing copy, click **Stop**.
 
-Run `python3 tools/generate_layouts.py --check` to check for missing or
-outdated diagrams without writing files.
+### Enable the layouts
 
-The diagrams use [Inter outlines](tools/fonts/) and render without
-installing a font or connecting to a font service.
+1. Log out of macOS and log back in.
+2. Go to System Settings → Keyboard → Text Input → Edit and click **+**.
+3. Add **English – Proper Typography**, **Russian – Proper Typography**, or both.
+4. Select a new layout from the input menu and test the grave/tilde key.
