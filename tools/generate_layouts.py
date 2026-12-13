@@ -17,12 +17,13 @@ def row(*keys):
     return [key if isinstance(key, tuple) else (key, 1) for key in keys]
 
 
+SPACE = 49
 ROWS = [
     row(50, 18, 19, 20, 21, 23, 22, 26, 28, 25, 29, 27, 24, (None, 2)),
     row((None, 1.5), 12, 13, 14, 15, 17, 16, 32, 34, 31, 35, 33, 30, (42, 1.5)),
     row((None, 1.75), 0, 1, 2, 3, 5, 4, 38, 40, 37, 41, 39, (None, 2.25)),
     row((None, 2.25), 6, 7, 8, 9, 11, 45, 46, 43, 47, 44, (None, 2.75)),
-    row((None, 1.25), (None, 1.25), (None, 1.25), (49, 7.25),
+    row((None, 1.25), (None, 1.25), (None, 1.25), (SPACE, 7.25),
         (None, 1.25), (None, 1.25), (None, 1.5)),
 ]
 KEY_CODES = [code for keys in ROWS for code, _ in keys if code is not None]
@@ -35,6 +36,7 @@ CANVAS_WIDTH = SIDE_PADDING + round(UNIT * max(sum(w for _, w in keys) for keys 
 CANVAS_HEIGHT = HEADER + len(ROWS) * ROW_HEIGHT + 30
 
 SPECIAL = {" ": "Space", "\u00a0": "NBSP", "\uf8ff": "Apple"}
+LABEL_OFFSETS = {"en": -17, "shared": 0, "ru": 17}
 # Outlines and advances in 2048 units per em. See tools/fonts/README.md.
 GLYPHS = {
     weight: json.loads((ROOT / "tools/fonts" / filename).read_text(encoding="utf-8"))
@@ -126,41 +128,58 @@ def keycap(x, y, width, style):
             f'width="{width - GAP}" height="{ROW_HEIGHT - GAP}" rx="10"/>')
 
 
-def legends(used, code, x, y, option, english, russian):
-    space = code == 49
+def key_labels(code, option, english, russian):
+    """Yield each row's outputs, merging identical English and Russian labels."""
     for shift in (False, True):
         layer = (option, shift)
         left, right = english[layer][code], russian[layer][code]
         if option and left != right:
             raise ValueError(f"Shared Option diagram differs at key {code}, Shift={shift}")
-        if space and shift:
+        if code == SPACE and shift:
             if any(m[layer][code] != m[option, False][code] for m in (english, russian)):
                 raise ValueError("Space needs separate Shift labels")
             continue
 
-        pair = [left] if left == right else [left, right]
-        for index, (value, dead) in enumerate(pair):
-            if not value:
-                continue
-            label = SPECIAL.get(value, value)
-            cx = x if len(pair) == 1 else x + (index - 0.5) * 34
-            baseline = y + (54 if space else 39 if shift else 74)
-            style = "shift" if shift else "ru" if index else ""
-            if dead:
-                style = "dead"
-                top = y + (10 if shift else 45)
-                yield (f'<rect x="{cx-18}" y="{top}" width="36" height="32" '
-                       'class="dead-frame" fill="none" rx="6"/>')
-                # Cedilla sits below the baseline. Other accents sit above it.
-                baseline += -8 if label == "¸" else 9
-            size = 27
-            if len(label) > 3:
-                size = 18
-            elif label == "№":
-                size = 23
-            elif len(label) > 1:
-                size = 24
-            yield text(used, cx, baseline, label, size, style=style, weight=500)
+        if left == right:
+            yield shift, "shared", left
+        else:
+            yield shift, "en", left
+            yield shift, "ru", right
+
+
+def label_size(label):
+    if len(label) > 3:
+        return 18
+    if label == "№":
+        return 23
+    if len(label) > 1:
+        return 24
+    return 27
+
+
+def legends(used, code, x, y, option, english, russian):
+    for shift, language, (value, dead) in key_labels(code, option, english, russian):
+        if not value:
+            continue
+        label = SPECIAL.get(value, value)
+        cx = x + LABEL_OFFSETS[language]
+        if code == SPACE:
+            baseline = y + 54
+        else:
+            baseline = y + (39 if shift else 74)
+
+        if dead:
+            style = "dead"
+            top = y + (10 if shift else 45)
+            yield (f'<rect x="{cx - 18}" y="{top}" width="36" height="32" '
+                   'class="dead-frame" fill="none" rx="6"/>')
+            # Cedilla sits below the baseline. Other accents sit above it.
+            baseline += -8 if label == "¸" else 9
+        elif shift:
+            style = "shift"
+        else:
+            style = "ru" if language == "ru" else ""
+        yield text(used, cx, baseline, label, label_size(label), style=style, weight=500)
 
 
 # Preserve the dark palette for renderers without media query support.
