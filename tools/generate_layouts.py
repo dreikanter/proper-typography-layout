@@ -2,9 +2,9 @@
 
 import argparse
 import json
+import re
 from html import escape
 from pathlib import Path
-from string import digits, hexdigits
 from unicodedata import category
 import xml.etree.ElementTree as ET
 
@@ -43,35 +43,20 @@ GLYPHS = {
 
 
 def parse_layout(path):
-    """Preserve XML 1.1 control references that ElementTree's XML 1.0 parser rejects."""
-    source = path.read_text(encoding="utf-8")
-    # Temporarily move restricted C0 characters into a reserved private-use range.
-    # Leave all other references (including Tab, LF and CR) to the XML parser.
-    base = 0xE000
-    if any(base <= ord(c) < base + 32 for c in source):
-        raise ValueError(f"{path.name} uses the reserved control escape range")
-    parts = source.split("&#")
-    for i in range(1, len(parts)):
-        ref, sep, rest = parts[i].partition(";")
-        if ref.startswith("x"):
-            number, alphabet, radix = ref[1:], hexdigits, 16
-        else:
-            number, alphabet, radix = ref, digits, 10
-        if sep and number and all(c in alphabet for c in number):
-            n = int(number, radix)
-            if base <= n < base + 32:
-                raise ValueError(f"{path.name} uses the reserved control escape range")
-            if 0 < n < 32 and n not in (9, 10, 13):
-                parts[i] = chr(base + n) + rest
-                continue
-        parts[i] = "&#" + parts[i]
+    """Normalize XML 1.1 control references for ElementTree's XML 1.0 parser."""
+    # C0 controls need at most two digits in either base, ignoring leading zeros.
+    short_reference = r"&#(?:x0*([0-9a-fA-F]{1,2})|0*([0-9]{1,2}));"
 
-    root = ET.fromstring("".join(parts))
-    controls = {base + n: n for n in range(32)}
-    for element in root.iter():
-        for name, value in element.attrib.items():
-            element.set(name, value.translate(controls))
-    return root
+    def normalize_reference(match):
+        hexadecimal, decimal = match.groups()
+        code = int(hexadecimal, 16) if hexadecimal else int(decimal)
+        if 0 < code < 32 and code not in (9, 10, 13):
+            # XML 1.0 allows DEL, which read_layout still rejects on visible keys.
+            return "&#127;"
+        return match[0]
+
+    source = path.read_text(encoding="utf-8")
+    return ET.fromstring(re.sub(short_reference, normalize_reference, source))
 
 
 def read_layout(language):
@@ -101,12 +86,11 @@ def read_layout(language):
                     key = actions[key.attrib["action"]]
                 state = key.get("next")
                 value = accents[state] if state else key.attrib["output"]
-                for char in value:
-                    if category(char) == "Cc":
-                        keys_pressed = modifier.attrib["keys"] or "unmodified"
-                        raise ValueError(
-                            f"{language} key {code} ({keys_pressed}) outputs control U+{ord(char):04X}"
-                        )
+                if any(category(char) == "Cc" for char in value):
+                    keys_pressed = modifier.attrib["keys"] or "unmodified"
+                    raise ValueError(
+                        f"{language} key {code} ({keys_pressed}) outputs a control character"
+                    )
                 outputs[code] = (value, bool(state))
             layers[layer] = outputs
     return layers
