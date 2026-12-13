@@ -39,3 +39,12 @@ A blank position produces no character.
 5. Log out and log back in.
 6. Go to System Settings → Keyboard → Text Input → Edit, click + and add **English – Proper Typography** and/or **Russian – Proper Typography**.
 7. Select the new layout and test the grave/tilde key.
+
+## Regenerating the diagrams
+
+After editing either `.keylayout` file, run `python3 tools/generate_layouts.py`
+from the repository root to update both SVGs in `images/`. The script uses
+only the Python 3 standard library and leaves the keyboard bundle unchanged.
+
+Run `python3 tools/generate_layouts.py --check` to check for missing or
+outdated diagrams without writing files.

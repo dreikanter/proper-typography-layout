@@ -1,0 +1,174 @@
+"""Render the ANSI typing layers of the two Proper Typography layouts."""
+
+import argparse
+from html import escape
+from pathlib import Path
+import re
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+RESOURCES = ROOT / "ProperTypographyLayout.bundle" / "Contents" / "Resources"
+
+# Left padding keys, macOS virtual key codes in physical order, right padding keys.
+# Widths are in standard key units. Each row spans 15 units.
+ROWS = [
+    ([], [50, 18, 19, 20, 21, 23, 22, 26, 28, 25, 29, 27, 24], [2]),
+    ([1.5], [12, 13, 14, 15, 17, 16, 32, 34, 31, 35, 33, 30, 42], []),
+    ([1.75], [0, 1, 2, 3, 5, 4, 38, 40, 37, 41, 39], [2.25]),
+    ([2.25], [6, 7, 8, 9, 11, 45, 46, 43, 47, 44], [2.75]),
+    ([1.25, 1.25, 1.25], [49], [1.25, 1.25, 1.5]),
+]
+WIDTHS = {42: 1.5, 49: 7.25}
+UNIT = 85
+SPECIAL = {" ": "Space", "\u00a0": "NBSP", "\uf8ff": "Apple"}
+
+
+def read_layout(language):
+    path = RESOURCES / f"{language} – Proper Typography.keylayout"
+    source = path.read_text(encoding="utf-8")
+    # ElementTree rejects the XML 1.1 control references on non-printing keys.
+    root = ET.fromstring(re.sub(r"&#x00[01][0-9a-fA-F];", "", source))
+    layout = root.find("layouts/layout[@first='0']")
+    maps = root.find(f"keyMapSet[@id='{layout.attrib['mapSet']}']")
+    modifiers = root.find(f"modifierMap[@id='{layout.attrib['modifiers']}']")
+    actions = {a.attrib["id"]: a.find("when[@state='none']") for a in root.find("actions")}
+    accents = {w.attrib["state"]: w.attrib["output"] for w in root.find("terminators")}
+
+    layers = {}
+    for select in modifiers:
+        for modifier in select:
+            # Optional modifiers are released. Only draw normal typing layers.
+            required = {k for k in modifier.attrib["keys"].split() if not k.endswith("?")}
+            if required - {"anyOption", "anyShift"}:
+                continue
+            layer = ("anyOption" in required, "anyShift" in required)
+            keymap = maps.find(f"keyMap[@index='{select.attrib['mapIndex']}']")
+            keys = {int(k.attrib["code"]): k for k in keymap}
+            outputs = {}
+            for _, codes, _ in ROWS:
+                for code in codes:
+                    key = keys[code]
+                    # The breve action has an empty string as its ID.
+                    if "action" in key.attrib:
+                        key = actions[key.attrib["action"]]
+                    state = key.get("next")
+                    value = accents[state] if state else key.attrib["output"]
+                    outputs[code] = (value, bool(state))
+            layers[layer] = outputs
+    return layers
+
+
+def text(x, y, value, style="", size=24, anchor="middle", weight=600):
+    return (f'<text x="{x}" y="{y}" class="{style}" font-size="{size}" '
+            f'font-weight="{weight}" text-anchor="{anchor}">{escape(value, quote=False)}</text>')
+
+
+def keycap(x, y, width, style):
+    return (f'<rect class="{style}" x="{x+5}" y="{y+5}" '
+            f'width="{width-10}" height="82" rx="10"/>')
+
+
+def legends(code, x, y, option, english, russian):
+    space = code == 49
+    for shift in (False, True):
+        layer = (option, shift)
+        left, right = english[layer][code], russian[layer][code]
+        if option and left != right:
+            raise ValueError(f"Shared Option diagram differs at key {code}, Shift={shift}")
+        if space and shift:
+            if any(m[layer][code] != m[option, False][code] for m in (english, russian)):
+                raise ValueError("Space needs separate Shift labels")
+            continue
+
+        pair = [left] if left == right else [left, right]
+        for index, (value, dead) in enumerate(pair):
+            if not value:
+                continue
+            label = SPECIAL.get(value, value)
+            cx = x if len(pair) == 1 else x + (index - 0.5) * 34
+            baseline = y + (54 if space else 39 if shift else 74)
+            style = "shift" if shift else "ru" if index else ""
+            if dead:
+                style = "dead"
+                top = y + (10 if shift else 45)
+                yield (f'<rect x="{cx-18}" y="{top}" width="36" height="32" '
+                       'fill="none" stroke="#ffad65" rx="6"/>')
+                # Cedilla sits below the baseline. Other accents sit above it.
+                baseline += -8 if label == "¸" else 9
+            size = 27
+            if len(label) > 3:
+                size = 18
+            elif label in "№ЩШЮ":
+                size = 23
+            elif len(label) > 1:
+                size = 24
+            yield text(cx, baseline, label, style, size)
+
+
+def render(option, english, russian):
+    if option:
+        title = "Option · Both layouts"
+        legend = [(700, "", "Option"), (927, "shift", "Shift + Option"), (1170, "dead", "Dead key")]
+    else:
+        title = "English & Russian"
+        legend = [(625, "", "English · left"), (883, "ru", "Russian · right"), (1150, "shift", "Shift · top")]
+
+    out = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="570" viewBox="0 0 1320 570" font-family="DejaVu Sans, Arial, sans-serif" text-anchor="middle" fill="#f7f9fb">
+<title>{escape(title)}</title>
+<style>
+.key {{fill:#20242a;stroke:#3a4047;stroke-width:2}}
+.mod {{fill:#191d22;stroke:#292e35;stroke-width:2}}
+.ru {{fill:#39efc2}}
+.shift {{fill:#c1fa55}}
+.dead {{fill:#ffad65}}
+</style>
+<rect width="1320" height="570" fill="#121519"/>''']
+    out.append(text(34, 53, title, "", 29, "start", 700))
+    for x, style, label in legend:
+        out.append(text(x, 52, label, style, 22))
+
+    for row, (left, codes, right) in enumerate(ROWS):
+        x, y = 22, 80 + row * 92
+        for units in left:
+            out.append(keycap(x, y, units * UNIT, "mod"))
+            x += units * UNIT
+        for code in codes:
+            width = UNIT * WIDTHS.get(code, 1)
+            out.append(f'<g id="key-{code}">')
+            out.append(keycap(x, y, width, "key"))
+            out.extend(legends(code, x + width / 2, y, option, english, russian))
+            out.append("</g>")
+            x += width
+        for units in right:
+            out.append(keycap(x, y, units * UNIT, "mod"))
+            x += units * UNIT
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="fail if the SVGs are missing or stale")
+    args = parser.parse_args()
+    english = read_layout("English")
+    russian = read_layout("Russian")
+    images = ROOT / "images"
+    diagrams = {
+        images / "base.svg": render(False, english, russian),
+        images / "option.svg": render(True, english, russian),
+    }
+    stale = []
+    for path, svg in diagrams.items():
+        data = svg.encode("utf-8")
+        if args.check:
+            if not path.is_file() or path.read_bytes() != data:
+                stale.append(path.name)
+        else:
+            images.mkdir(exist_ok=True)
+            path.write_bytes(data)
+    if stale:
+        raise SystemExit("Regenerate " + ", ".join(stale) + " with python3 tools/generate_layouts.py")
+
+
+if __name__ == "__main__":
+    main()
