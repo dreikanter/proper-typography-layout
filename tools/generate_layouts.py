@@ -96,19 +96,18 @@ def read_layout(language):
     return layers
 
 
-def text(used, x, y, value, style="", size=24, anchor="middle", weight=600):
+def text(used, x, y, value, size, *, style="", weight=600, centered=True):
     """Position the outlines in font units, keeping the original label accessible."""
+    font = GLYPHS[weight]
     try:
-        glyphs = [GLYPHS[weight][char] for char in value]
+        glyphs = [font[char] for char in value]
     except KeyError as error:
         char = error.args[0]
         raise ValueError(
-            f"Missing glyph {char!r} (U+{ord(char):04X}) for weight {weight}. "
-            "Add it to the character set in tools/fonts/build_subset.py and run "
-            "python3 tools/fonts/build_subset.py /path/to/Inter.ttf (see tools/fonts/README.md)."
+            f"Missing glyph {char!r} (U+{ord(char):04X}, weight {weight}). "
+            "See tools/fonts/README.md."
         ) from None
-    width = sum(advance for advance, _ in glyphs)
-    cursor = -width / 2 if anchor == "middle" else 0
+    cursor = -sum(advance for advance, _ in glyphs) / 2 if centered else 0
     scale = size / 2048
     parts = [f'<g aria-label="{escape(value)}" class="{style}" '
              f'transform="translate({x} {y}) scale({scale} -{scale})">']
@@ -161,7 +160,7 @@ def legends(used, code, x, y, option, english, russian):
                 size = 23
             elif len(label) > 1:
                 size = 24
-            yield text(used, cx, baseline, label, style, size, weight=500)
+            yield text(used, cx, baseline, label, size, style=style, weight=500)
 
 
 # Preserve the dark palette for renderers without media query support.
@@ -202,9 +201,9 @@ def render(option, english, russian):
 </style>
 <rect width="{CANVAS_WIDTH}" height="{CANVAS_HEIGHT}" class="background"/>''']
     used = {}
-    out.append(text(used, 34, 53, title, "", 29, "start"))
+    out.append(text(used, 34, 53, title, size=29, centered=False))
     for x, style, label in legend:
-        out.append(text(used, x, 52, label, style, 22))
+        out.append(text(used, x, 52, label, size=22, style=style))
 
     for index, keys in enumerate(ROWS):
         x = SIDE_PADDING // 2
