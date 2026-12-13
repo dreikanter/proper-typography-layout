@@ -1,4 +1,6 @@
-# Proper English and Russian Typography Layout for macOS
+# Proper Typography Keyboard Layouts for macOS
+
+English and Russian keyboard layouts with convenient access to typographic symbols.
 
 ## Keyboard layouts
 
