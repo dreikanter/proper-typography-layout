@@ -10,17 +10,29 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 RESOURCES = ROOT / "ProperTypographyLayout.bundle" / "Contents" / "Resources"
 
-# Left padding keys, macOS virtual key codes in physical order, right padding keys.
-# Widths are in standard key units. Each row spans 15 units.
+
+def row(*keys):
+    """A macOS key code occupies one unit. Pairs give (code, width), with None for blank keys."""
+    return [key if isinstance(key, tuple) else (key, 1) for key in keys]
+
+
 ROWS = [
-    ([], [50, 18, 19, 20, 21, 23, 22, 26, 28, 25, 29, 27, 24], [2]),
-    ([1.5], [12, 13, 14, 15, 17, 16, 32, 34, 31, 35, 33, 30, 42], []),
-    ([1.75], [0, 1, 2, 3, 5, 4, 38, 40, 37, 41, 39], [2.25]),
-    ([2.25], [6, 7, 8, 9, 11, 45, 46, 43, 47, 44], [2.75]),
-    ([1.25, 1.25, 1.25], [49], [1.25, 1.25, 1.5]),
+    row(50, 18, 19, 20, 21, 23, 22, 26, 28, 25, 29, 27, 24, (None, 2)),
+    row((None, 1.5), 12, 13, 14, 15, 17, 16, 32, 34, 31, 35, 33, 30, (42, 1.5)),
+    row((None, 1.75), 0, 1, 2, 3, 5, 4, 38, 40, 37, 41, 39, (None, 2.25)),
+    row((None, 2.25), 6, 7, 8, 9, 11, 45, 46, 43, 47, 44, (None, 2.75)),
+    row((None, 1.25), (None, 1.25), (None, 1.25), (49, 7.25),
+        (None, 1.25), (None, 1.25), (None, 1.5)),
 ]
-WIDTHS = {42: 1.5, 49: 7.25}
+KEY_CODES = [code for keys in ROWS for code, _ in keys if code is not None]
 UNIT = 85
+ROW_HEIGHT = 92
+GAP = 10
+HEADER = 80
+SIDE_PADDING = 45  # Total across both sides.
+CANVAS_WIDTH = SIDE_PADDING + round(UNIT * max(sum(w for _, w in keys) for keys in ROWS))
+CANVAS_HEIGHT = HEADER + len(ROWS) * ROW_HEIGHT + 30
+
 SPECIAL = {" ": "Space", "\u00a0": "NBSP", "\uf8ff": "Apple"}
 # Outlines and advances in 2048 units per em. See tools/fonts/README.md.
 GLYPHS = {
@@ -51,15 +63,14 @@ def read_layout(language):
             keymap = maps.find(f"keyMap[@index='{select.attrib['mapIndex']}']")
             keys = {int(k.attrib["code"]): k for k in keymap}
             outputs = {}
-            for _, codes, _ in ROWS:
-                for code in codes:
-                    key = keys[code]
-                    # The breve action has an empty string as its ID.
-                    if "action" in key.attrib:
-                        key = actions[key.attrib["action"]]
-                    state = key.get("next")
-                    value = accents[state] if state else key.attrib["output"]
-                    outputs[code] = (value, bool(state))
+            for code in KEY_CODES:
+                key = keys[code]
+                # The breve action has an empty string as its ID.
+                if "action" in key.attrib:
+                    key = actions[key.attrib["action"]]
+                state = key.get("next")
+                value = accents[state] if state else key.attrib["output"]
+                outputs[code] = (value, bool(state))
             layers[layer] = outputs
     return layers
 
@@ -81,8 +92,8 @@ def text(x, y, value, style="", size=24, anchor="middle", weight=600):
 
 
 def keycap(x, y, width, style):
-    return (f'<rect class="{style}" x="{x+5}" y="{y+5}" '
-            f'width="{width-10}" height="82" rx="10"/>')
+    return (f'<rect class="{style}" x="{x + GAP // 2}" y="{y + GAP // 2}" '
+            f'width="{width - GAP}" height="{ROW_HEIGHT - GAP}" rx="10"/>')
 
 
 def legends(code, x, y, option, english, russian):
@@ -153,31 +164,30 @@ def render(option, english, russian):
         title = "English & Russian"
         legend = [(625, "", "English · left"), (883, "ru", "Russian · right"), (1150, "shift", "Shift · top")]
 
-    out = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="570" viewBox="0 0 1320 570" xmlns:xlink="http://www.w3.org/1999/xlink">
+    out = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="{CANVAS_WIDTH}" height="{CANVAS_HEIGHT}" viewBox="0 0 {CANVAS_WIDTH} {CANVAS_HEIGHT}" xmlns:xlink="http://www.w3.org/1999/xlink">
 <title>{escape(title)}</title>
 <style>
 {STYLES}
 </style>
-<rect width="1320" height="570" class="background"/>''']
+<rect width="{CANVAS_WIDTH}" height="{CANVAS_HEIGHT}" class="background"/>''']
     out.append(text(34, 53, title, "", 29, "start"))
     for x, style, label in legend:
         out.append(text(x, 52, label, style, 22))
 
-    for row, (left, codes, right) in enumerate(ROWS):
-        x, y = 22, 80 + row * 92
-        for units in left:
-            out.append(keycap(x, y, units * UNIT, "mod"))
-            x += units * UNIT
-        for code in codes:
-            width = UNIT * WIDTHS.get(code, 1)
-            out.append(f'<g id="key-{code}">')
-            out.append(keycap(x, y, width, "key"))
-            out.extend(legends(code, x + width / 2, y, option, english, russian))
-            out.append("</g>")
+    for index, keys in enumerate(ROWS):
+        x = SIDE_PADDING // 2
+        y = HEADER + index * ROW_HEIGHT
+        for code, units in keys:
+            width = UNIT * units
+            if code is None:
+                out.append(keycap(x, y, width, "mod"))
+            else:
+                out.append(f'<g id="key-{code}">')
+                out.append(keycap(x, y, width, "key"))
+                out.extend(legends(code, x + width / 2, y, option, english, russian))
+                out.append("</g>")
             x += width
-        for units in right:
-            out.append(keycap(x, y, units * UNIT, "mod"))
-            x += units * UNIT
+
     # Include each used glyph only once per standalone SVG.
     used = set(re.findall(r'xlink:href="#w(500|600)-u([0-9a-f]+)"', "".join(out)))
     definitions = ["<defs>"]
