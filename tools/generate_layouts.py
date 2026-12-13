@@ -213,16 +213,10 @@ def render(option, english, russian):
         title = "English & Russian"
         legend = [(625, "", "English · left"), (883, "ru", "Russian · right"), (1150, "shift", "Shift · top")]
 
-    out = [f'''<svg xmlns="http://www.w3.org/2000/svg" width="{CANVAS_WIDTH}" height="{CANVAS_HEIGHT}" viewBox="0 0 {CANVAS_WIDTH} {CANVAS_HEIGHT}" xmlns:xlink="http://www.w3.org/1999/xlink">
-<title>{escape(title)}</title>
-<style>
-{STYLES}
-</style>
-<rect width="{CANVAS_WIDTH}" height="{CANVAS_HEIGHT}" class="background"/>''']
     used = {}
-    out.append(text(used, 34, 53, title, size=29, centered=False))
+    body = [text(used, 34, 53, title, size=29, centered=False)]
     for x, style, label in legend:
-        out.append(text(used, x, 52, label, size=22, style=style))
+        body.append(text(used, x, 52, label, size=22, style=style))
 
     for index, keys in enumerate(ROWS):
         x = SIDE_PADDING // 2
@@ -230,22 +224,28 @@ def render(option, english, russian):
         for code, units in keys:
             width = UNIT * units
             if code is None:
-                out.append(keycap(x, y, width, "mod"))
+                body.append(keycap(x, y, width, "mod"))
             else:
-                out.append(f'<g id="key-{code}">')
-                out.append(keycap(x, y, width, "key"))
-                out.extend(legends(used, code, x + width / 2, y, option, english, russian))
-                out.append("</g>")
+                body.append(f'<g id="key-{code}">')
+                body.append(keycap(x, y, width, "key"))
+                body.extend(legends(used, code, x + width / 2, y, option, english, russian))
+                body.append("</g>")
             x += width
 
-    # Include each used glyph only once per standalone SVG.
-    definitions = ["<defs>"]
-    for glyph_id, path in sorted(used.items()):
-        definitions.append(f'<path id="{glyph_id}" d="{path}"/>')
-    definitions.append("</defs>")
-    out[1:1] = definitions
-    out.append("</svg>")
-    return "\n".join(out) + "\n"
+    header = [
+        '<svg xmlns="http://www.w3.org/2000/svg" '
+        f'width="{CANVAS_WIDTH}" height="{CANVAS_HEIGHT}" '
+        f'viewBox="0 0 {CANVAS_WIDTH} {CANVAS_HEIGHT}" '
+        'xmlns:xlink="http://www.w3.org/1999/xlink">',
+        f"<title>{escape(title)}</title>",
+        f"<style>\n{STYLES}\n</style>",
+        f'<rect width="{CANVAS_WIDTH}" height="{CANVAS_HEIGHT}" class="background"/>',
+    ]
+    definitions = [
+        f'<path id="{glyph_id}" d="{path}"/>'
+        for glyph_id, path in sorted(used.items())
+    ]
+    return "\n".join([*header, "<defs>", *definitions, "</defs>", *body, "</svg>"]) + "\n"
 
 
 def main():
