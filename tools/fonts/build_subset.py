@@ -1,8 +1,8 @@
 """Optional maintenance tool. Extract Inter outlines with fontTools."""
 
+import argparse
 import json
 from pathlib import Path
-import sys
 
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont
@@ -16,8 +16,8 @@ CHARS = (
 )
 
 
-def build(name, weight, chars):
-    font = instantiateVariableFont(TTFont(sys.argv[1]), {"opsz": 14, "wght": weight})
+def build(font_path, name, weight, chars):
+    font = instantiateVariableFont(TTFont(font_path), {"opsz": 14, "wght": weight})
     if font["head"].unitsPerEm != 2048:
         raise ValueError("Expected 2048 units per em")
     cmap = font.getBestCmap()
@@ -25,8 +25,8 @@ def build(name, weight, chars):
     subset = {}
     for char in sorted(set(chars)):
         if ord(char) not in cmap:
-            raise SystemExit(
-                f"{sys.argv[1]} has no glyph for {char!r} (U+{ord(char):04X}). "
+            raise ValueError(
+                f"{font_path} has no glyph for {char!r} (U+{ord(char):04X}). "
                 "Check the font source or supply a custom outline before rebuilding."
             )
         glyph = glyphs[cmap[ord(char)]]
@@ -45,6 +45,16 @@ def build(name, weight, chars):
     )
 
 
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("font", type=Path, help="path to the Inter variable font")
+    args = parser.parse_args()
+    try:
+        build(args.font, "medium", 500, CHARS)
+        build(args.font, "semibold", 600, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz &·+")
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+
+
 if __name__ == "__main__":
-    build("medium", 500, CHARS)
-    build("semibold", 600, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz &·+")
+    main()
