@@ -1,11 +1,11 @@
 # Diagram lettering
 
-The generator reads `semibold.json` offline. Each character has an advance
+The generator reads `medium.json` and `semibold.json` offline. Each character has an advance
 width and an SVG outline in 2,048 units per em. The SVGs include only the
 outlines they use, so viewers need no installed fonts or network access.
 
 The outlines come from [Inter](https://github.com/google/fonts/tree/main/ofl/inter)
-at weight 600 and optical size 14, distributed under the [SIL Open Font License](OFL.txt).
+at optical size 14 with Medium (500) for keys and SemiBold (600) for headings and legends, distributed under the [SIL Open Font License](OFL.txt).
 The diameter sign (⌀) is drawn separately because Inter lacks that glyph.
 
 ## Updating the subset

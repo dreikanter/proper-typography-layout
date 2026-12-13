@@ -1,4 +1,4 @@
-"""Optional maintenance tool. Extract Inter SemiBold outlines with fontTools."""
+"""Optional maintenance tool. Extract Inter outlines with fontTools."""
 
 import json
 from pathlib import Path
@@ -16,28 +16,30 @@ CHARS = (
 )
 
 
-def main():
-    font = instantiateVariableFont(TTFont(sys.argv[1]), {"opsz": 14, "wght": 600})
+def build(name, weight, chars):
+    font = instantiateVariableFont(TTFont(sys.argv[1]), {"opsz": 14, "wght": weight})
     if font["head"].unitsPerEm != 2048:
         raise ValueError("Expected 2048 units per em")
     cmap = font.getBestCmap()
     glyphs = font.getGlyphSet()
     subset = {}
-    for char in sorted(set(CHARS)):
+    for char in sorted(set(chars)):
         glyph = glyphs[cmap[ord(char)]]
         pen = SVGPathPen(glyphs, ntos=lambda n: str(round(n)))
         glyph.draw(pen)
         subset[char] = [round(glyph.width), pen.getCommands()]
 
     # Inter lacks U+2300. Draw a circle and a diagonal in the same coordinate system.
-    subset["⌀"] = [1760, "M880 92a650 650 0 1 0 0 1300a650 650 0 1 0 0 -1300"
-                   "M880 260a482 482 0 1 1 0 964a482 482 0 1 1 0 -964"
-                   "M102 74L1548 1520L1658 1410L212 -36Z"]
+    if weight == 500:
+        subset["⌀"] = [1760, "M880 92a650 650 0 1 0 0 1300a650 650 0 1 0 0 -1300"
+                   "M880 232a510 510 0 1 1 0 1020a510 510 0 1 1 0 -1020"
+                   "M112 64L1558 1510L1648 1420L202 -26Z"]
     lines = [json.dumps(c, ensure_ascii=False) + ": " + json.dumps(v) for c, v in subset.items()]
-    Path(__file__).with_name("semibold.json").write_text(
+    Path(__file__).with_name(f"{name}.json").write_text(
         "{\n" + ",\n".join(lines) + "\n}\n", encoding="utf-8"
     )
 
 
 if __name__ == "__main__":
-    main()
+    build("medium", 500, CHARS)
+    build("semibold", 600, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz &·+")

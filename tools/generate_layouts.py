@@ -23,7 +23,10 @@ WIDTHS = {42: 1.5, 49: 7.25}
 UNIT = 85
 SPECIAL = {" ": "Space", "\u00a0": "NBSP", "\uf8ff": "Apple"}
 # Outlines and advances in 2048 units per em. See tools/fonts/README.md.
-GLYPHS = json.loads((ROOT / "tools/fonts/semibold.json").read_text(encoding="utf-8"))
+GLYPHS = {
+    weight: json.loads((ROOT / "tools/fonts" / filename).read_text(encoding="utf-8"))
+    for weight, filename in [(500, "medium.json"), (600, "semibold.json")]
+}
 
 
 def read_layout(language):
@@ -61,17 +64,17 @@ def read_layout(language):
     return layers
 
 
-def text(x, y, value, style="", size=24, anchor="middle"):
+def text(x, y, value, style="", size=24, anchor="middle", weight=600):
     """Position the outlines in font units, keeping the original label accessible."""
-    width = sum(GLYPHS[c][0] for c in value)
+    width = sum(GLYPHS[weight][c][0] for c in value)
     cursor = -width / 2 if anchor == "middle" else 0
     scale = size / 2048
     parts = [f'<g aria-label="{escape(value)}" class="{style}" '
              f'transform="translate({x} {y}) scale({scale} -{scale})">']
     for c in value:
-        advance, path = GLYPHS[c]
+        advance, path = GLYPHS[weight][c]
         if path:
-            parts.append(f'<use xlink:href="#u{ord(c):04x}" x="{cursor}"/>')
+            parts.append(f'<use xlink:href="#w{weight}-u{ord(c):04x}" x="{cursor}"/>')
         cursor += advance
     parts.append("</g>")
     return "".join(parts)
@@ -116,7 +119,7 @@ def legends(code, x, y, option, english, russian):
                 size = 23
             elif len(label) > 1:
                 size = 24
-            yield text(cx, baseline, label, style, size)
+            yield text(cx, baseline, label, style, size, weight=500)
 
 
 def render(option, english, russian):
@@ -156,12 +159,12 @@ def render(option, english, russian):
         for units in right:
             out.append(keycap(x, y, units * UNIT, "mod"))
             x += units * UNIT
-    # Include each used character only once per standalone SVG.
-    used = set(re.findall(r'xlink:href="#u([0-9a-f]+)"', "".join(out)))
+    # Include each used glyph only once per standalone SVG.
+    used = set(re.findall(r'xlink:href="#w(500|600)-u([0-9a-f]+)"', "".join(out)))
     definitions = ["<defs>"]
-    for code in sorted(used):
-        path = GLYPHS[chr(int(code, 16))][1]
-        definitions.append(f'<path id="u{code}" d="{path}"/>')
+    for weight, code in sorted(used):
+        path = GLYPHS[int(weight)][chr(int(code, 16))][1]
+        definitions.append(f'<path id="w{weight}-u{code}" d="{path}"/>')
     definitions.append("</defs>")
     out[1:1] = definitions
     out.append("</svg>")
