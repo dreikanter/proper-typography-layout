@@ -8,8 +8,8 @@ Hold **Shift** for the upper row on each key. Centered characters are shared.
 ![English and Russian keys with and without Shift](images/base.svg)
 
 Both layouts use the same **Option** symbols. Hold **Shift + Option** for
-the upper row. Orange accents are dead keys. Press one, then type a letter
-to combine them.
+the upper row. Orange accents are dead keys. Press one, then type a supported
+letter to combine them. Available combinations depend on the layout.
 
 ![Option and Shift + Option symbols for both layouts](images/option.svg)
 

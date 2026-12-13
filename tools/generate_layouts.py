@@ -4,7 +4,8 @@ import argparse
 import json
 from html import escape
 from pathlib import Path
-import re
+from string import digits, hexdigits
+from unicodedata import category
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,11 +42,41 @@ GLYPHS = {
 }
 
 
+def parse_layout(path):
+    """Preserve XML 1.1 control references that ElementTree's XML 1.0 parser rejects."""
+    source = path.read_text(encoding="utf-8")
+    # Temporarily move restricted C0 characters into a reserved private-use range.
+    # Leave all other references (including Tab, LF and CR) to the XML parser.
+    base = 0xE000
+    if any(base <= ord(c) < base + 32 for c in source):
+        raise ValueError(f"{path.name} uses the reserved control escape range")
+    parts = source.split("&#")
+    for i in range(1, len(parts)):
+        ref, sep, rest = parts[i].partition(";")
+        if ref.startswith("x"):
+            number, alphabet, radix = ref[1:], hexdigits, 16
+        else:
+            number, alphabet, radix = ref, digits, 10
+        if sep and number and all(c in alphabet for c in number):
+            n = int(number, radix)
+            if base <= n < base + 32:
+                raise ValueError(f"{path.name} uses the reserved control escape range")
+            if 0 < n < 32 and n not in (9, 10, 13):
+                parts[i] = chr(base + n) + rest
+                continue
+        parts[i] = "&#" + parts[i]
+
+    root = ET.fromstring("".join(parts))
+    controls = {base + n: n for n in range(32)}
+    for element in root.iter():
+        for name, value in element.attrib.items():
+            element.set(name, value.translate(controls))
+    return root
+
+
 def read_layout(language):
     path = RESOURCES / f"{language} – Proper Typography.keylayout"
-    source = path.read_text(encoding="utf-8")
-    # ElementTree rejects the XML 1.1 control references on non-printing keys.
-    root = ET.fromstring(re.sub(r"&#x00[01][0-9a-fA-F];", "", source))
+    root = parse_layout(path)
     layout = root.find("layouts/layout[@first='0']")
     maps = root.find(f"keyMapSet[@id='{layout.attrib['mapSet']}']")
     modifiers = root.find(f"modifierMap[@id='{layout.attrib['modifiers']}']")
@@ -70,22 +101,38 @@ def read_layout(language):
                     key = actions[key.attrib["action"]]
                 state = key.get("next")
                 value = accents[state] if state else key.attrib["output"]
+                for char in value:
+                    if category(char) == "Cc":
+                        keys_pressed = modifier.attrib["keys"] or "unmodified"
+                        raise ValueError(
+                            f"{language} key {code} ({keys_pressed}) outputs control U+{ord(char):04X}"
+                        )
                 outputs[code] = (value, bool(state))
             layers[layer] = outputs
     return layers
 
 
-def text(x, y, value, style="", size=24, anchor="middle", weight=600):
+def text(used, x, y, value, style="", size=24, anchor="middle", weight=600):
     """Position the outlines in font units, keeping the original label accessible."""
-    width = sum(GLYPHS[weight][c][0] for c in value)
+    try:
+        glyphs = [GLYPHS[weight][char] for char in value]
+    except KeyError as error:
+        char = error.args[0]
+        raise ValueError(
+            f"Missing glyph {char!r} (U+{ord(char):04X}) for weight {weight}. "
+            "Add it to the character set in tools/fonts/build_subset.py and run "
+            "python3 tools/fonts/build_subset.py /path/to/Inter.ttf (see tools/fonts/README.md)."
+        ) from None
+    width = sum(advance for advance, _ in glyphs)
     cursor = -width / 2 if anchor == "middle" else 0
     scale = size / 2048
     parts = [f'<g aria-label="{escape(value)}" class="{style}" '
              f'transform="translate({x} {y}) scale({scale} -{scale})">']
-    for c in value:
-        advance, path = GLYPHS[weight][c]
+    for char, (advance, path) in zip(value, glyphs):
         if path:
-            parts.append(f'<use xlink:href="#w{weight}-u{ord(c):04x}" x="{cursor}"/>')
+            glyph_id = f"w{weight}-u{ord(char):04x}"
+            used[glyph_id] = path
+            parts.append(f'<use xlink:href="#{glyph_id}" x="{cursor}"/>')
         cursor += advance
     parts.append("</g>")
     return "".join(parts)
@@ -96,7 +143,7 @@ def keycap(x, y, width, style):
             f'width="{width - GAP}" height="{ROW_HEIGHT - GAP}" rx="10"/>')
 
 
-def legends(code, x, y, option, english, russian):
+def legends(used, code, x, y, option, english, russian):
     space = code == 49
     for shift in (False, True):
         layer = (option, shift)
@@ -130,7 +177,7 @@ def legends(code, x, y, option, english, russian):
                 size = 23
             elif len(label) > 1:
                 size = 24
-            yield text(cx, baseline, label, style, size, weight=500)
+            yield text(used, cx, baseline, label, style, size, weight=500)
 
 
 # Preserve the dark palette for renderers without media query support.
@@ -170,9 +217,10 @@ def render(option, english, russian):
 {STYLES}
 </style>
 <rect width="{CANVAS_WIDTH}" height="{CANVAS_HEIGHT}" class="background"/>''']
-    out.append(text(34, 53, title, "", 29, "start"))
+    used = {}
+    out.append(text(used, 34, 53, title, "", 29, "start"))
     for x, style, label in legend:
-        out.append(text(x, 52, label, style, 22))
+        out.append(text(used, x, 52, label, style, 22))
 
     for index, keys in enumerate(ROWS):
         x = SIDE_PADDING // 2
@@ -184,16 +232,14 @@ def render(option, english, russian):
             else:
                 out.append(f'<g id="key-{code}">')
                 out.append(keycap(x, y, width, "key"))
-                out.extend(legends(code, x + width / 2, y, option, english, russian))
+                out.extend(legends(used, code, x + width / 2, y, option, english, russian))
                 out.append("</g>")
             x += width
 
     # Include each used glyph only once per standalone SVG.
-    used = set(re.findall(r'xlink:href="#w(500|600)-u([0-9a-f]+)"', "".join(out)))
     definitions = ["<defs>"]
-    for weight, code in sorted(used):
-        path = GLYPHS[int(weight)][chr(int(code, 16))][1]
-        definitions.append(f'<path id="w{weight}-u{code}" d="{path}"/>')
+    for glyph_id, path in sorted(used.items()):
+        definitions.append(f'<path id="{glyph_id}" d="{path}"/>')
     definitions.append("</defs>")
     out[1:1] = definitions
     out.append("</svg>")
@@ -225,4 +271,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ValueError, ET.ParseError) as error:
+        raise SystemExit(str(error)) from None

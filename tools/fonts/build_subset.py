@@ -24,6 +24,11 @@ def build(name, weight, chars):
     glyphs = font.getGlyphSet()
     subset = {}
     for char in sorted(set(chars)):
+        if ord(char) not in cmap:
+            raise SystemExit(
+                f"{sys.argv[1]} has no glyph for {char!r} (U+{ord(char):04X}). "
+                "Check the font source or supply a custom outline before rebuilding."
+            )
         glyph = glyphs[cmap[ord(char)]]
         pen = SVGPathPen(glyphs, ntos=lambda n: str(round(n)))
         glyph.draw(pen)
